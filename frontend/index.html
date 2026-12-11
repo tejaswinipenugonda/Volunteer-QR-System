@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer QR Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <main id="loginView" class="login-wrap">
+    <section class="login-card">
+      <div class="brand-mark">VQ</div>
+      <p class="eyebrow">EVENT RESPONSE SYSTEM</p>
+      <h1>Volunteer Portal</h1>
+      <p class="muted">Sign in to manage family QR records and missing-person alerts.</p>
+      <form id="loginForm">
+        <label>Volunteer ID</label>
+        <input id="volunteerId" autocomplete="username" placeholder="Enter volunteer ID" required>
+        <label>Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+        <button class="btn primary full" type="submit">Login to Dashboard</button>
+      </form>
+      <p class="hint">Demo: VOL001 / Volunteer@123</p>
+    </section>
+  </main>
+
+  <main id="appView" class="app hidden">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow light">VOLUNTEER MANAGEMENT</div>
+        <strong>Family QR Portal</strong>
+      </div>
+      <div class="user-area"><span id="volunteerName"></span><button id="logoutBtn" class="btn small ghost">Logout</button></div>
+    </header>
+
+    <section class="welcome">
+      <div><p class="eyebrow">DASHBOARD</p><h1>Welcome, Volunteer</h1><p class="muted">Choose an operation to continue.</p></div>
+      <div class="live-pill"><span class="pulse"></span> Live alerts enabled</div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat"><span>System</span><strong>Online</strong></article>
+      <article class="stat"><span>Volunteer</span><strong id="volunteerIdLabel">—</strong></article>
+      <article class="stat"><span>Alerts</span><strong id="alertCount">0</strong></article>
+    </section>
+
+    <section class="action-grid">
+      <button class="action-card blue" data-page="insert">
+        <span class="action-icon">＋</span><span class="action-title">Insert Data</span><span class="action-desc">Register family and generate unique QR</span><span class="action-arrow">→</span>
+      </button>
+      <button class="action-card red" data-page="delete">
+        <span class="action-icon">⌫</span><span class="action-title">Delete Data</span><span class="action-desc">Scan family QR and deactivate record</span><span class="action-arrow">→</span>
+      </button>
+      <button class="action-card amber" data-page="complaints">
+        <span class="action-icon">!</span><span class="action-title">Complaints</span><span class="action-desc">Report a missing family member</span><span class="action-arrow">→</span>
+      </button>
+      <button class="action-card green" data-page="accept">
+        <span class="action-icon">✓</span><span class="action-title">Complaints Accept</span><span class="action-desc">Match QR and notify help desk response</span><span class="action-arrow">→</span>
+      </button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><p class="eyebrow">LIVE UPDATES</p><h2>Volunteer Notifications</h2></div><span class="live-pill"><span class="pulse"></span> Live</span></div>
+      <div id="notifications" class="notifications"><p class="muted">No notifications yet. New complaints and accepted cases appear here.</p></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><p class="eyebrow">RECENT RECORDS</p><h2>Complaint Activity</h2></div><button id="refreshComplaints" class="btn small secondary">Refresh</button></div>
+      <div id="complaintList" class="complaint-list"><p class="muted">Login to load complaint activity.</p></div>
+    </section>
+    <footer>Volunteer QR System · Hackathon Prototype</footer>
+  </main>
+
+  <div id="operationModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><div><p class="eyebrow">QR OPERATION</p><h2 id="modalTitle">Scan QR Code</h2></div><button id="closeModal" class="icon-btn" aria-label="Close">✕</button></div>
+      <p id="modalHelp" class="muted">Allow camera access and scan a family QR code.</p>
+      <div id="scanner" class="scanner"></div>
+      <div id="scanStatus" class="scan-status">Camera will start when you open an operation.</div>
+      <div id="operationForm" class="operation-form"></div>
+      <div id="resultArea"></div>
+      <div class="modal-actions"><button id="stopScanner" class="btn secondary">Stop Camera</button><button id="closeModalBottom" class="btn ghost">Close</button></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
